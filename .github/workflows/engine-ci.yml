@@ -62,7 +62,7 @@ jobs:
       - name: Render pilot payoff frame
         run: |
           mkdir -p out
-          npx remotion still KittenChaos-Pilot out/kitten-chaos-pilot-frame.png --frame=220 --log=error
+          npx remotion still KittenChaos-Pilot out/kitten-chaos-pilot-frame.png --frame=220 --log=error --gl=swangle
       - name: Upload visual smoke artifact
         uses: actions/upload-artifact@v4
         with:
