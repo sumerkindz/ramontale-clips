@@ -18,6 +18,7 @@ import { END as END_wt, Short as Short_wt } from "./shorts/water-tower/Short";
 import { END as END_cl, Short as Short_cl } from "./shorts/canal-lock/Short";
 import { END as END_wm, Short as Short_wm } from "./shorts/windmill/Short";
 import { END as END_arch, Short as Short_arch } from "./shorts/arch-bridge/Short";
+import { END as END_kitten, Short as Short_kitten } from "./shorts/kitten-chaos-pilot/Short";
 
 export const Root: React.FC = () => (
   <>
@@ -34,10 +35,10 @@ export const Root: React.FC = () => (
     <Composition id="DissolveTest" component={DissolveTest} durationInFrames={135} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="StyleTest-boiler" component={BoilerTest} durationInFrames={150} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="RealTest-arch" component={ArchBridge} durationInFrames={150} fps={FPS} width={WIDTH} height={HEIGHT} />
-    <Composition id="CaptionTest" component={CaptionTest} durationInFrames={150} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Short-arch-bridge" component={Short_arch} durationInFrames={END_arch} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Short-water-tower" component={Short_wt} durationInFrames={END_wt} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Short-canal-lock" component={Short_cl} durationInFrames={END_cl} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="Short-windmill" component={Short_wm} durationInFrames={END_wm} fps={FPS} width={WIDTH} height={HEIGHT} />
+    <Composition id="KittenChaos-Pilot" component={Short_kitten} durationInFrames={END_kitten} fps={FPS} width={WIDTH} height={HEIGHT} />
   </>
 );

@@ -1,0 +1,74 @@
+name: Engine CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "engine/**"
+      - ".github/workflows/engine-ci.yml"
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "fix/**"
+    paths:
+      - "engine/**"
+      - ".github/workflows/engine-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: TypeScript typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - name: Install dependencies
+        # The pilot render and typecheck do not need the optional CUDA execution provider.
+        # Skipping it avoids a separate NuGet download on GPU-less hosted runners.
+        run: npm ci --onnxruntime-node-install=skip
+      - name: Typecheck
+        run: npm run typecheck
+
+  render-smoke:
+    name: Pilot still render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Ensure Remotion browser
+        run: npx remotion browser ensure
+      - name: Render pilot payoff frame
+        run: |
+          mkdir -p out
+          npx remotion still KittenChaos-Pilot out/kitten-chaos-pilot-frame.png --frame=220 --log=error --gl=swangle
+      - name: Upload visual smoke artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kitten-chaos-pilot-preview
+          path: engine/out/kitten-chaos-pilot-frame.png
+          if-no-files-found: error
+          retention-days: 7
