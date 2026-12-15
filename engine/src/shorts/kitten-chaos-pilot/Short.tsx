@@ -106,8 +106,8 @@ export const Short: React.FC = () => {
       <ThreeCanvas width={width} height={height} shadows>
         {frame < 120 && (
           <CameraRig
-            from={{ pos: [0.15, 2.7, 7.6], look: [0, 1.02, 0], fov: 38 }}
-            to={{ pos: [0.0, 2.45, 6.8], look: [0, 1.02, 0], fov: 38 }}
+            from={{ pos: [0.1, 2.85, 8.9], look: [0, 1.05, 0], fov: 45 }}
+            to={{ pos: [0.0, 2.65, 8.5], look: [0, 1.05, 0], fov: 45 }}
             start={0}
             end={119}
           />
@@ -122,8 +122,8 @@ export const Short: React.FC = () => {
         )}
         {frame >= 214 && (
           <CameraRig
-            from={{ pos: [0.2, 2.6, 7.2], look: [0, 1.0, 0.4], fov: 38 }}
-            to={{ pos: [-0.15, 2.5, 7.0], look: [0, 1.02, 0.35], fov: 38 }}
+            from={{ pos: [0.1, 2.85, 8.9], look: [0, 1.12, 0.4], fov: 45 }}
+            to={{ pos: [-0.1, 2.7, 8.65], look: [0, 1.12, 0.35], fov: 45 }}
             start={214}
             end={END - 1}
           />
@@ -145,8 +145,8 @@ export const Short: React.FC = () => {
 
         <Kitten
           profile="orange"
-          position={[-0.72, 0, 1.0]}
-          scale={0.88}
+          position={[-0.58, 0, 1.0]}
+          scale={0.8}
           actions={[
             { at: 0, value: "work" },
             { at: 178, value: "startled" },
@@ -160,8 +160,8 @@ export const Short: React.FC = () => {
         />
         <Kitten
           profile="white"
-          position={[1.05, 0, 1.02]}
-          scale={0.86}
+          position={[0.78, 0, 1.02]}
+          scale={0.8}
           actions={[
             { at: 0, value: "idle" },
             { at: 92, value: "sneak" },
