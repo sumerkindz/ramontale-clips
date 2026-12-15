@@ -1,19 +1,21 @@
 {
   "name": "ramontale-clips",
-  "displayName": "RamonTale-Clips",
-  "version": "0.1.0",
-  "author": "RamonTale",
-  "creator": "RamonTale",
+  "displayName": "RamonTale-Clips · Kitten Chaos",
+  "version": "0.2.0",
+  "author": "sumerkindz",
+  "creator": "sumerkindz",
   "contextFileName": "GEMINI.md",
-  "description": "Make vertical 9:16 3D explainer shorts end to end in Gemini (CLI & Web), in normal toon 3D or semi-realistic PBR style: topics, script, your own voice file, word timing, a 3D world drawn in code with Remotion & Three.js, captions, render and self-check. Created by RamonTale.",
+  "description": "Fork maintained by sumerkindz. Create 9:16 3D explainer shorts and recurring-character kitten comedy Shorts with Remotion and Three.js. Includes Orange Kitten and White Kitten character canon, procedural look-development rig, scene direction and rendering workflow.",
   "keywords": [
     "video",
     "shorts",
     "animation",
-    "stickman",
+    "cat comedy",
+    "kitten",
+    "orange kitten",
+    "white kitten",
     "remotion",
     "three.js",
-    "ramontale",
     "gemini"
   ]
 }
