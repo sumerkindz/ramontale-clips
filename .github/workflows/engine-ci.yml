@@ -35,7 +35,9 @@ jobs:
           cache: npm
           cache-dependency-path: engine/package-lock.json
       - name: Install dependencies
-        run: npm ci
+        # The pilot render and typecheck do not need the optional CUDA execution provider.
+        # Skipping it avoids a separate NuGet download on GPU-less hosted runners.
+        run: npm ci --onnxruntime-node-install=skip
       - name: Typecheck
         run: npm run typecheck
 
